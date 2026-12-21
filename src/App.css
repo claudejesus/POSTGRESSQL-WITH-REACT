@@ -1,12 +1,20 @@
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   color: #1e293b;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
 }
 
 /* LOGIN AND REGISTRATION */
@@ -26,17 +34,19 @@ body {
   max-width: 430px;
   padding: 35px;
   border-radius: 15px;
-  box-shadow: 0 15px 40px #00000025;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
 .auth-icon {
   font-size: 42px;
   text-align: center;
+  margin-bottom: 8px;
 }
 
 .auth-card h1 {
   text-align: center;
   color: #1d4ed8;
+  font-size: 28px;
   margin-bottom: 8px;
 }
 
@@ -49,7 +59,7 @@ body {
 .auth-card form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .auth-card label {
@@ -62,10 +72,10 @@ body {
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 15px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  width: 100%;
 }
 
-.auth-card input:focus,
 input:focus {
   outline: 2px solid #93c5fd;
   border-color: #2563eb;
@@ -75,7 +85,8 @@ input:focus {
   background: #2563eb;
   padding: 14px;
   font-size: 16px;
-  margin-top: 10px;
+  font-weight: 600;
+  margin-top: 8px;
   width: 100%;
 }
 
@@ -83,12 +94,14 @@ input:focus {
   text-align: center;
   margin-top: 22px;
   color: #64748b;
+  font-size: 14px;
 }
 
 .auth-switch button {
   background: none;
   color: #2563eb;
   font-weight: bold;
+  padding: 0 4px;
 }
 
 .error-message {
@@ -103,9 +116,9 @@ input:focus {
 /* DASHBOARD */
 
 .container {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
 }
 
 .dashboard-header {
@@ -113,38 +126,45 @@ input:focus {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .dashboard-header h1 {
   color: #1d4ed8;
-  margin-bottom: 5px;
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 6px;
 }
 
 .dashboard-header p {
   color: #64748b;
+  font-size: 16px;
 }
 
 .logout-btn {
   background: #dc2626;
-  padding: 12px 22px;
+  padding: 11px 22px;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .card {
   background: white;
-  padding: 25px;
+  padding: 28px;
   margin-bottom: 25px;
   border-radius: 12px;
-  box-shadow: 0 3px 12px #00000010;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
 .card h2 {
-  margin-top: 0;
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #0f172a;
 }
 
 .card form {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .card input {
@@ -152,6 +172,7 @@ input:focus {
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 15px;
+  width: 100%;
 }
 
 button {
@@ -159,28 +180,36 @@ button {
   border-radius: 6px;
   cursor: pointer;
   color: white;
-  margin: 3px;
-  padding: 10px 15px;
+  padding: 11px 16px;
+  font-size: 14px;
+  transition: opacity 0.2s;
 }
 
 button:hover {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .add-btn {
   background: #2563eb;
+  font-weight: 600;
+  padding: 13px;
 }
 
 .cancel-btn {
   background: #64748b;
+  font-weight: 600;
+  padding: 13px;
 }
 
 .edit-btn {
   background: #e99b16;
+  margin-right: 6px;
+  padding: 7px 12px;
 }
 
 .delete-btn {
   background: #dc2626;
+  padding: 7px 12px;
 }
 
 .table-container {
@@ -190,7 +219,7 @@ button:hover {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 650px;
+  min-width: 600px;
 }
 
 th, td {
@@ -202,17 +231,18 @@ th, td {
 th {
   background: #eff6ff;
   color: #1d4ed8;
+  font-weight: 600;
 }
 
 td[colspan="5"] {
   text-align: center;
   color: #64748b;
+  padding: 24px;
 }
 
 @media (max-width: 600px) {
   .container {
-    margin: 15px auto;
-    padding: 12px;
+    padding: 20px 12px;
   }
 
   .auth-card {
@@ -220,14 +250,15 @@ td[colspan="5"] {
   }
 
   .dashboard-header {
+    flex-direction: column;
     align-items: flex-start;
   }
 
   .dashboard-header h1 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .card {
-    padding: 15px;
+    padding: 18px;
   }
 }
