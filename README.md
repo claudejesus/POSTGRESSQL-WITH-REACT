@@ -49,3 +49,5 @@ npm create vite@latest . -- --template react
 npm install
 npm run dev
 npm run dev
+
+![how to run this app](image.png)
